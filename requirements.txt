@@ -1,7 +1,10 @@
+# Pinned from a working offline install on this machine (Python 3.14).
+# Runtime is fully offline; do not add network-only packages.
 flexcache==0.3
 flexparser==0.4
 obd==0.7.3
 Pint==0.24.4
-platformdirs==4.5.1
+platformdirs==4.14.5
 pyserial==3.5
-typing_extensions==4.15.0
+typing_extensions==4.16.0
+PyYAML==6.0.3

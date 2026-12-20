@@ -1,0 +1,7 @@
+2026-12-03T10:50:38-06:00  session start, port=/dev/serial/by-id/usb-OBDLink_EX_<adapter-serial>-if00-port0, vehicle=<project>/vehicle.yaml
+2026-12-03T10:50:48-06:00  connect failed, retry in 2s
+2026-12-03T10:51:00-06:00  connected protocol='ISO 9141-2' id=3 live_pids=21
+2026-12-03T10:51:12-06:00  snapshot written (36 Mode 06 tests)
+2026-12-03T10:51:57-06:00  stop requested, samples=10
+2026-12-03T10:52:09-06:00  final snapshot written
+2026-12-03T10:52:09-06:00  session end

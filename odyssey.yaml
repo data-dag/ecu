@@ -1,0 +1,15 @@
+# Vehicle identity for the offline OBD-II logger: 2010 Honda Odyssey.
+year: 2010
+make: Honda
+model: Odyssey
+color: unknown
+engine: J35 3.5L V6
+filename_template: "{year}_{make}_{model}_{timestamp}"
+# The adapter detects the protocol itself; this value is only printed for
+# comparison and never forces a protocol. The Dec 8, 2026 session connected
+# as ISO 15765-4 (CAN 29/500), so that is listed here.
+expected_protocol: ISO 15765-4 (CAN 29/500)
+cats_gutted: false
+cats_codes_disabled: false
+notes: >
+  Stock emissions equipment assumed. Use with: ./run.sh --vehicle odyssey.yaml
