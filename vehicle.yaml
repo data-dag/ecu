@@ -1,0 +1,33 @@
+# Vehicle identity for the offline OBD-II logger.
+# Filenames are built from filename_template plus a local timestamp.
+# Required: year, make, model, color, engine.
+# Optional: nickname, notes, filename_template, expected_protocol,
+#           cats_gutted, cats_codes_disabled.
+#
+# Template fields: {color} {year} {make} {model} {engine} {nickname} {timestamp}
+# Vehicle fields are sanitized to lowercase_underscore. The timestamp keeps
+# the shape YYYY-MM-DD_HHMMSS.
+
+year: 2004
+make: Nissan
+model: Maxima
+color: grey
+engine: VQ35DE (2019 engine swap; 2004-spec MAF; original 2004 ECU)
+# nickname:  # optional, e.g. "grey max"
+
+filename_template: "{color}_{year}_{model}_{timestamp}"
+
+expected_protocol: ISO 9141-2
+
+# Analysis rules for this car. Raw catalyst / downstream data is still logged.
+cats_gutted: true
+cats_codes_disabled: true
+
+notes: >
+  Catalytic converters are gutted; catalyst codes are disabled in the ECU.
+  Catalyst Mode 06 tests and catalyst monitor readiness are logged but
+  excluded from repair flags. Downstream (post-cat, sensor 2) O2 behavior
+  mirroring upstream is expected, not a fault. Upstream O2 and fuel-trim
+  analysis is the priority. Stored/pending/permanent DTCs are emissions
+  codes kept only as context; they do not, by themselves, identify needed
+  repairs.

@@ -1,0 +1,10 @@
+# note: anonymized copy; this session was started with the Maxima profile file, but the data is from the 2010 Honda Odyssey.
+2026-12-08T14:52:32-06:00  session start, port=/dev/serial/by-id/usb-OBDLink_EX_<adapter-serial>-if00-port0, vehicle=odyssey.yaml
+2026-12-08T14:52:42-06:00  connected protocol='ISO 15765-4 (CAN 29/500)' id=7 live_pids=40
+2026-12-08T14:52:48-06:00  snapshot written (54 Mode 06 tests)
+2026-12-08T14:57:55-06:00  snapshot refresh at n=166
+2026-12-08T15:03:01-06:00  snapshot refresh at n=332
+2026-12-08T15:08:07-06:00  snapshot refresh at n=498
+2026-12-08T15:08:16-06:00  stop requested, samples=503
+2026-12-08T15:08:22-06:00  final snapshot written
+2026-12-08T15:08:22-06:00  session end

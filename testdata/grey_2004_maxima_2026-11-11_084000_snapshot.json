@@ -1,0 +1,223 @@
+{
+  "captured_at": "2026-11-11T08:40:40-06:00",
+  "timezone": "CST",
+  "vehicle": {
+    "year": 2004,
+    "make": "Nissan",
+    "model": "Maxima",
+    "color": "grey",
+    "engine": "VQ35DE",
+    "filename_template": "{color}_{year}_{model}_{timestamp}",
+    "expected_protocol": "ISO 9141-2",
+    "cats_gutted": true,
+    "cats_codes_disabled": true,
+    "notes": "Catalytic converters are gutted; catalyst codes are disabled in the ECU."
+  },
+  "adapter": {
+    "port": "/dev/ttyUSB0",
+    "protocol": "ISO 9141-2",
+    "protocol_id": "3",
+    "status": "Car Connected"
+  },
+  "vin": "TESTVIN0000000000",
+  "calibration_id": "TESTCALID",
+  "cvn": "AABBCCDD",
+  "dtcs": {
+    "stored": [
+      {
+        "code": "P0420",
+        "description": "Catalyst System Efficiency Below Threshold (Bank 1)"
+      }
+    ],
+    "pending": [],
+    "permanent": [],
+    "note": "DTCs are emissions context only."
+  },
+  "freeze_frame": {
+    "DTC_RPM": {
+      "value": 1800,
+      "unit": "rpm",
+      "desc": "DTC Engine RPM"
+    },
+    "DTC_ENGINE_LOAD": {
+      "value": 32,
+      "unit": "percent",
+      "desc": "DTC Calculated Engine Load"
+    }
+  },
+  "readiness": {
+    "MIL": false,
+    "DTC_count": 1,
+    "ignition_type": "spark",
+    "monitors": [
+      {
+        "name": "MISFIRE_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "FUEL_SYSTEM_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "COMPONENT_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "CATALYST_MONITORING",
+        "available": true,
+        "complete": false,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "HEATED_CATALYST_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "EVAPORATIVE_SYSTEM_MONITORING",
+        "available": true,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "OXYGEN_SENSOR_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "OXYGEN_SENSOR_HEATER_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      }
+    ]
+  },
+  "mode06": [
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_CATALYST_B1",
+      "parent_desc": "Catalyst Monitor Bank 1",
+      "tid": 1,
+      "name": "CATALYST_EFFICIENCY",
+      "desc": "Catalyst efficiency bank 1",
+      "value": {
+        "value": 0.12,
+        "unit": "percent"
+      },
+      "min": {
+        "value": 0.5,
+        "unit": "percent"
+      },
+      "max": {
+        "value": 1.0,
+        "unit": "percent"
+      },
+      "passed": false
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S2",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 2",
+      "tid": 5,
+      "name": "RTL_SWITCH_TIME",
+      "desc": "Rich to lean sensor switch time",
+      "value": {
+        "value": 0.9,
+        "unit": "second"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "second"
+      },
+      "max": {
+        "value": 0.4,
+        "unit": "second"
+      },
+      "passed": false
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_1",
+      "parent_desc": "Misfire Cylinder 1 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 19,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 20,
+        "unit": "count"
+      },
+      "passed": true
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_2",
+      "parent_desc": "Misfire Cylinder 2 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 1,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 20,
+        "unit": "count"
+      },
+      "passed": true
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_HEATER_B1S1",
+      "parent_desc": "O2 Sensor Heater Monitor Bank 1 - Sensor 1",
+      "tid": 1,
+      "name": "HEATER_CURRENT",
+      "desc": "Upstream heater current",
+      "value": {
+        "value": 0.05,
+        "unit": "ampere"
+      },
+      "min": {
+        "value": 0.2,
+        "unit": "ampere"
+      },
+      "max": {
+        "value": 2.0,
+        "unit": "ampere"
+      },
+      "passed": false
+    }
+  ],
+  "vehicle_yaml": {
+    "year": 2004,
+    "make": "Nissan",
+    "model": "Maxima",
+    "color": "grey",
+    "engine": "VQ35DE",
+    "filename_template": "{color}_{year}_{model}_{timestamp}",
+    "expected_protocol": "ISO 9141-2",
+    "cats_gutted": true,
+    "cats_codes_disabled": true,
+    "notes": "Catalytic converters are gutted; catalyst codes are disabled in the ECU."
+  },
+  "vehicle_yaml_path": "<project>/vehicle.yaml"
+}

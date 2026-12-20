@@ -1,0 +1,1639 @@
+{
+  "captured_at": "2026-12-08T15:08:16-06:00",
+  "timezone": "CST",
+  "vehicle": {
+    "year": 2010,
+    "make": "Honda",
+    "model": "Odyssey",
+    "color": "unknown",
+    "engine": "J35 3.5L V6",
+    "filename_template": "{year}_{make}_{model}_{timestamp}",
+    "expected_protocol": "ISO 15765-4 (CAN 29/500)",
+    "cats_gutted": false,
+    "cats_codes_disabled": false,
+    "notes": "Stock emissions equipment assumed. Use with: ./run.sh --vehicle odyssey.yaml\n"
+  },
+  "vehicle_yaml": {
+    "year": 2010,
+    "make": "Honda",
+    "model": "Odyssey",
+    "color": "unknown",
+    "engine": "J35 3.5L V6",
+    "filename_template": "{year}_{make}_{model}_{timestamp}",
+    "expected_protocol": "ISO 15765-4 (CAN 29/500)",
+    "cats_gutted": false,
+    "cats_codes_disabled": false,
+    "notes": "Stock emissions equipment assumed. Use with: ./run.sh --vehicle odyssey.yaml\n"
+  },
+  "vehicle_yaml_path": "odyssey.yaml",
+  "adapter": {
+    "port": "/dev/serial/by-id/usb-OBDLink_EX_<adapter-serial>-if00-port0",
+    "protocol": "ISO 15765-4 (CAN 29/500)",
+    "protocol_id": "7",
+    "status": "Car Connected",
+    "elm_version": "ELM327 v1.4b",
+    "elm_voltage": {
+      "value": 14.0,
+      "unit": "volt"
+    }
+  },
+  "vin": null,
+  "calibration_id": "37805-RGL-A",
+  "cvn": "f150a966",
+  "supported_mode01": [
+    {
+      "name": "RPM",
+      "pid": "010C",
+      "desc": "Engine RPM"
+    },
+    {
+      "name": "SPEED",
+      "pid": "010D",
+      "desc": "Vehicle Speed"
+    },
+    {
+      "name": "ENGINE_LOAD",
+      "pid": "0104",
+      "desc": "Calculated Engine Load"
+    },
+    {
+      "name": "ABSOLUTE_LOAD",
+      "pid": "0143",
+      "desc": "Absolute load value"
+    },
+    {
+      "name": "FUEL_STATUS",
+      "pid": "0103",
+      "desc": "Fuel System Status"
+    },
+    {
+      "name": "SHORT_FUEL_TRIM_1",
+      "pid": "0106",
+      "desc": "Short Term Fuel Trim - Bank 1"
+    },
+    {
+      "name": "LONG_FUEL_TRIM_1",
+      "pid": "0107",
+      "desc": "Long Term Fuel Trim - Bank 1"
+    },
+    {
+      "name": "SHORT_FUEL_TRIM_2",
+      "pid": "0108",
+      "desc": "Short Term Fuel Trim - Bank 2"
+    },
+    {
+      "name": "LONG_FUEL_TRIM_2",
+      "pid": "0109",
+      "desc": "Long Term Fuel Trim - Bank 2"
+    },
+    {
+      "name": "O2_B1S2",
+      "pid": "0115",
+      "desc": "O2: Bank 1 - Sensor 2 Voltage"
+    },
+    {
+      "name": "O2_B2S2",
+      "pid": "0119",
+      "desc": "O2: Bank 2 - Sensor 2 Voltage"
+    },
+    {
+      "name": "O2_S1_WR_CURRENT",
+      "pid": "0134",
+      "desc": "02 Sensor 1 WR Lambda Current"
+    },
+    {
+      "name": "O2_S5_WR_CURRENT",
+      "pid": "0138",
+      "desc": "02 Sensor 5 WR Lambda Current"
+    },
+    {
+      "name": "COMMANDED_EQUIV_RATIO",
+      "pid": "0144",
+      "desc": "Commanded equivalence ratio"
+    },
+    {
+      "name": "MAF",
+      "pid": "0110",
+      "desc": "Air Flow Rate (MAF)"
+    },
+    {
+      "name": "COOLANT_TEMP",
+      "pid": "0105",
+      "desc": "Engine Coolant Temperature"
+    },
+    {
+      "name": "INTAKE_TEMP",
+      "pid": "010F",
+      "desc": "Intake Air Temp"
+    },
+    {
+      "name": "TIMING_ADVANCE",
+      "pid": "010E",
+      "desc": "Timing Advance"
+    },
+    {
+      "name": "THROTTLE_POS",
+      "pid": "0111",
+      "desc": "Throttle Position"
+    },
+    {
+      "name": "RELATIVE_THROTTLE_POS",
+      "pid": "0145",
+      "desc": "Relative throttle position"
+    },
+    {
+      "name": "THROTTLE_ACTUATOR",
+      "pid": "014C",
+      "desc": "Commanded throttle actuator"
+    },
+    {
+      "name": "ACCELERATOR_POS_D",
+      "pid": "0149",
+      "desc": "Accelerator pedal position D"
+    },
+    {
+      "name": "CONTROL_MODULE_VOLTAGE",
+      "pid": "0142",
+      "desc": "Control module voltage"
+    },
+    {
+      "name": "INTAKE_PRESSURE",
+      "pid": "010B",
+      "desc": "Intake Manifold Pressure"
+    },
+    {
+      "name": "BAROMETRIC_PRESSURE",
+      "pid": "0133",
+      "desc": "Barometric Pressure"
+    },
+    {
+      "name": "EVAPORATIVE_PURGE",
+      "pid": "012E",
+      "desc": "Commanded Evaporative Purge"
+    },
+    {
+      "name": "EVAP_VAPOR_PRESSURE",
+      "pid": "0132",
+      "desc": "Evaporative system vapor pressure"
+    },
+    {
+      "name": "FUEL_LEVEL",
+      "pid": "012F",
+      "desc": "Fuel Level Input"
+    },
+    {
+      "name": "RUN_TIME",
+      "pid": "011F",
+      "desc": "Engine Run Time"
+    },
+    {
+      "name": "O2_SENSORS",
+      "pid": "0113",
+      "desc": "O2 Sensors Present"
+    },
+    {
+      "name": "OBD_COMPLIANCE",
+      "pid": "011C",
+      "desc": "OBD Standards Compliance"
+    },
+    {
+      "name": "ACCELERATOR_POS_E",
+      "pid": "014A",
+      "desc": "Accelerator pedal position E"
+    },
+    {
+      "name": "CATALYST_TEMP_B1S1",
+      "pid": "013C",
+      "desc": "Catalyst Temperature: Bank 1 - Sensor 1"
+    },
+    {
+      "name": "CATALYST_TEMP_B2S1",
+      "pid": "013D",
+      "desc": "Catalyst Temperature: Bank 2 - Sensor 1"
+    },
+    {
+      "name": "COMMANDED_EGR",
+      "pid": "012C",
+      "desc": "Commanded EGR"
+    },
+    {
+      "name": "DISTANCE_W_MIL",
+      "pid": "0121",
+      "desc": "Distance Traveled with MIL on"
+    },
+    {
+      "name": "EGR_ERROR",
+      "pid": "012D",
+      "desc": "EGR Error"
+    },
+    {
+      "name": "STATUS",
+      "pid": "0101",
+      "desc": "Status since DTCs cleared"
+    },
+    {
+      "name": "STATUS_DRIVE_CYCLE",
+      "pid": "0141",
+      "desc": "Monitor status this drive cycle"
+    },
+    {
+      "name": "THROTTLE_POS_B",
+      "pid": "0147",
+      "desc": "Absolute throttle position B"
+    }
+  ],
+  "dtcs": {
+    "stored": [],
+    "pending": [],
+    "permanent": [],
+    "note": "DTCs are emissions codes and do not, by themselves, identify needed repairs."
+  },
+  "freeze_frame": {},
+  "readiness": {
+    "MIL": false,
+    "DTC_count": 0,
+    "ignition_type": "spark",
+    "monitors": [
+      {
+        "name": "MISFIRE_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "FUEL_SYSTEM_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "COMPONENT_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "CATALYST_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "HEATED_CATALYST_MONITORING",
+        "available": false,
+        "complete": true,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "EVAPORATIVE_SYSTEM_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "SECONDARY_AIR_SYSTEM_MONITORING",
+        "available": false,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "OXYGEN_SENSOR_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "OXYGEN_SENSOR_HEATER_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "EGR_VVT_SYSTEM_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "NMHC_CATALYST_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "NOX_SCR_AFTERTREATMENT_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "BOOST_PRESSURE_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "EXHAUST_GAS_SENSOR_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "PM_FILTER_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      }
+    ]
+  },
+  "mode06": [
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 128,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 25000.0,
+        "unit": "millisecond"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "max": {
+        "value": 40000.0,
+        "unit": "millisecond"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 129,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 75.0,
+        "unit": "ohm"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "max": {
+        "value": 110.0,
+        "unit": "ohm"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 135,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 130,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 136,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 131,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": -0.05078125,
+        "unit": "milliampere"
+      },
+      "min": {
+        "value": -128.0,
+        "unit": "milliampere"
+      },
+      "max": {
+        "value": 3.05859375,
+        "unit": "milliampere"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 132,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 3.65625,
+        "unit": "milliampere"
+      },
+      "min": {
+        "value": 1.234375,
+        "unit": "milliampere"
+      },
+      "max": {
+        "value": 5.57421875,
+        "unit": "milliampere"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 133,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 587.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 34.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S1",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 1",
+      "tid": 134,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": -0.05078125,
+        "unit": "milliampere"
+      },
+      "min": {
+        "value": -128.0,
+        "unit": "milliampere"
+      },
+      "max": {
+        "value": 6.0078125,
+        "unit": "milliampere"
+      },
+      "passed": true,
+      "raw_hex": "4601801100fa00000190018114004b0000006e01871400000000000001820b00000000000001880b00000000000001838dfff38000030f01848d03a8013c0593018501024b0022ffff01868dfff380000602"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S2",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 2",
+      "tid": 152,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.799,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.65,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 65.535,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4602980b031f028affff02990b008500000125029a0b026c000004f6029c0b026c0032ffff029b1000460000049c"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S2",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 2",
+      "tid": 153,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.133,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 0.293,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4602980b031f028affff02990b008500000125029a0b026c000004f6029c0b026c0032ffff029b1000460000049c"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S2",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 2",
+      "tid": 154,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.62,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 1.27,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4602980b031f028affff02990b008500000125029a0b026c000004f6029c0b026c0032ffff029b1000460000049c"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S2",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 2",
+      "tid": 156,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.62,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.05,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 65.535,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4602980b031f028affff02990b008500000125029a0b026c000004f6029c0b026c0032ffff029b1000460000049c"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B1S2",
+      "parent_desc": "O2 Sensor Monitor Bank 1 - Sensor 2",
+      "tid": 155,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 70.0,
+        "unit": "millisecond"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "max": {
+        "value": 1180.0,
+        "unit": "millisecond"
+      },
+      "passed": true,
+      "raw_hex": "4602980b031f028affff02990b008500000125029a0b026c000004f6029c0b026c0032ffff029b1000460000049c"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 128,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 25000.0,
+        "unit": "millisecond"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "max": {
+        "value": 40000.0,
+        "unit": "millisecond"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 129,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 74.0,
+        "unit": "ohm"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "max": {
+        "value": 110.0,
+        "unit": "ohm"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 135,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "ohm"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 130,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 136,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 131,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.04296875,
+        "unit": "milliampere"
+      },
+      "min": {
+        "value": -128.0,
+        "unit": "milliampere"
+      },
+      "max": {
+        "value": 3.0703125,
+        "unit": "milliampere"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 132,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 3.55859375,
+        "unit": "milliampere"
+      },
+      "min": {
+        "value": 1.24609375,
+        "unit": "milliampere"
+      },
+      "max": {
+        "value": 5.5859375,
+        "unit": "milliampere"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 133,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 1081.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 34.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S1",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 1",
+      "tid": 134,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": -0.0625,
+        "unit": "milliampere"
+      },
+      "min": {
+        "value": -128.0,
+        "unit": "milliampere"
+      },
+      "max": {
+        "value": 6.01953125,
+        "unit": "milliampere"
+      },
+      "passed": true,
+      "raw_hex": "4605801100fa00000190058114004a0000006e05871400000000000005820b00000000000005880b00000000000005838d000b8000031205848d038f013f059605850104390022ffff05868dfff080000605"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S2",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 2",
+      "tid": 152,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.8280000000000001,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.65,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 65.535,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4606980b033c028affff06990b008700000125069a0b0288000004f6069c0b02880032ffff069b10007800000514"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S2",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 2",
+      "tid": 153,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.135,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 0.293,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4606980b033c028affff06990b008700000125069a0b0288000004f6069c0b02880032ffff069b10007800000514"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S2",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 2",
+      "tid": 154,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.648,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 1.27,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4606980b033c028affff06990b008700000125069a0b0288000004f6069c0b02880032ffff069b10007800000514"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S2",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 2",
+      "tid": 156,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.648,
+        "unit": "volt"
+      },
+      "min": {
+        "value": 0.05,
+        "unit": "volt"
+      },
+      "max": {
+        "value": 65.535,
+        "unit": "volt"
+      },
+      "passed": true,
+      "raw_hex": "4606980b033c028affff06990b008700000125069a0b0288000004f6069c0b02880032ffff069b10007800000514"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_O2_B2S2",
+      "parent_desc": "O2 Sensor Monitor Bank 2 - Sensor 2",
+      "tid": 155,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 120.0,
+        "unit": "millisecond"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "max": {
+        "value": 1300.0,
+        "unit": "millisecond"
+      },
+      "passed": true,
+      "raw_hex": "4606980b033c028affff06990b008700000125069a0b0288000004f6069c0b02880032ffff069b10007800000514"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_CATALYST_B1",
+      "parent_desc": "Catalyst Monitor Bank 1",
+      "tid": 160,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 436.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 816.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "4621a00101b400000330"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_CATALYST_B2",
+      "parent_desc": "Catalyst Monitor Bank 2",
+      "tid": 160,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 180.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 784.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "4622a00100b400000310"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EGR_B1",
+      "parent_desc": "EGR Monitor Bank 1",
+      "tid": 208,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0259555,
+        "unit": "inch"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "inch"
+      },
+      "max": {
+        "value": 0.040138,
+        "unit": "inch"
+      },
+      "passed": true,
+      "raw_hex": "4631d03203530000052431d132076800c1ffff31d239a3fa85dcffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EGR_B1",
+      "parent_desc": "EGR Monitor Bank 1",
+      "tid": 209,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.057828,
+        "unit": "inch"
+      },
+      "min": {
+        "value": 0.0058865,
+        "unit": "inch"
+      },
+      "max": {
+        "value": 1.9988175,
+        "unit": "inch"
+      },
+      "passed": true,
+      "raw_hex": "4631d03203530000052431d132076800c1ffff31d239a3fa85dcffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EGR_B1",
+      "parent_desc": "EGR Monitor Bank 1",
+      "tid": 210,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 92.10000000000002,
+        "unit": "percent"
+      },
+      "min": {
+        "value": 15.0,
+        "unit": "percent"
+      },
+      "max": {
+        "value": 327.67,
+        "unit": "percent"
+      },
+      "passed": true,
+      "raw_hex": "4631d03203530000052431d132076800c1ffff31d239a3fa85dcffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EVAP_090",
+      "parent_desc": "EVAP Monitor (0.090\")",
+      "tid": 186,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 689.0,
+        "unit": "second"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "second"
+      },
+      "max": {
+        "value": 1200.0,
+        "unit": "second"
+      },
+      "passed": true,
+      "raw_hex": "463aba1202b1000004b0"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EVAP_020",
+      "parent_desc": "EVAP Monitor (0.020\")",
+      "tid": 180,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.32574,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 1.8495199999999998,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "463cb406042c000017b03cb583fe9e80000a003cb6120000000000003cb7100000000000003cb8fe000000000000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EVAP_020",
+      "parent_desc": "EVAP Monitor (0.020\")",
+      "tid": 181,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": -3.54,
+        "unit": "count"
+      },
+      "min": {
+        "value": -327.68,
+        "unit": "count"
+      },
+      "max": {
+        "value": 25.6,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "463cb406042c000017b03cb583fe9e80000a003cb6120000000000003cb7100000000000003cb8fe000000000000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EVAP_020",
+      "parent_desc": "EVAP Monitor (0.020\")",
+      "tid": 182,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "second"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "second"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "second"
+      },
+      "passed": true,
+      "raw_hex": "463cb406042c000017b03cb583fe9e80000a003cb6120000000000003cb7100000000000003cb8fe000000000000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EVAP_020",
+      "parent_desc": "EVAP Monitor (0.020\")",
+      "tid": 183,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "millisecond"
+      },
+      "passed": true,
+      "raw_hex": "463cb406042c000017b03cb583fe9e80000a003cb6120000000000003cb7100000000000003cb8fe000000000000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_EVAP_020",
+      "parent_desc": "EVAP Monitor (0.020\")",
+      "tid": 184,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 0.0,
+        "unit": "pascal"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "pascal"
+      },
+      "max": {
+        "value": 0.0,
+        "unit": "pascal"
+      },
+      "passed": true,
+      "raw_hex": "463cb406042c000017b03cb583fe9e80000a003cb6120000000000003cb7100000000000003cb8fe000000000000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_PURGE_FLOW",
+      "parent_desc": "Purge Flow Monitor",
+      "tid": 185,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 100.00641,
+        "unit": "percent"
+      },
+      "min": {
+        "value": 20.002808,
+        "unit": "percent"
+      },
+      "max": {
+        "value": 100.00641,
+        "unit": "percent"
+      },
+      "passed": true,
+      "raw_hex": "463db930ffff3334ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_FUEL_SYSTEM_B1",
+      "parent_desc": "Fuel System Monitor Bank 1",
+      "tid": 216,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 1.084336,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.772992,
+        "unit": "count"
+      },
+      "max": {
+        "value": 1.24928,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "4681d8058ae06300a000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_FUEL_SYSTEM_B2",
+      "parent_desc": "Fuel System Monitor Bank 2",
+      "tid": 216,
+      "name": "Unknown",
+      "desc": "Unknown",
+      "value": {
+        "value": 1.081408,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.772992,
+        "unit": "count"
+      },
+      "max": {
+        "value": 1.24928,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "4682d8058a806300a000"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_1",
+      "parent_desc": "Misfire Cylinder 1 Data",
+      "tid": 11,
+      "name": "MISFIRE_AVERAGE",
+      "desc": "Average misfire counts for last ten driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a20b2400000000ffffa20c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_1",
+      "parent_desc": "Misfire Cylinder 1 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a20b2400000000ffffa20c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_2",
+      "parent_desc": "Misfire Cylinder 2 Data",
+      "tid": 11,
+      "name": "MISFIRE_AVERAGE",
+      "desc": "Average misfire counts for last ten driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a30b2400000000ffffa30c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_2",
+      "parent_desc": "Misfire Cylinder 2 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a30b2400000000ffffa30c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_3",
+      "parent_desc": "Misfire Cylinder 3 Data",
+      "tid": 11,
+      "name": "MISFIRE_AVERAGE",
+      "desc": "Average misfire counts for last ten driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a40b2400000000ffffa40c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_3",
+      "parent_desc": "Misfire Cylinder 3 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a40b2400000000ffffa40c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_4",
+      "parent_desc": "Misfire Cylinder 4 Data",
+      "tid": 11,
+      "name": "MISFIRE_AVERAGE",
+      "desc": "Average misfire counts for last ten driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a50b2400000000ffffa50c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_4",
+      "parent_desc": "Misfire Cylinder 4 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a50b2400000000ffffa50c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_5",
+      "parent_desc": "Misfire Cylinder 5 Data",
+      "tid": 11,
+      "name": "MISFIRE_AVERAGE",
+      "desc": "Average misfire counts for last ten driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a60b2400000000ffffa60c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_5",
+      "parent_desc": "Misfire Cylinder 5 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a60b2400000000ffffa60c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_6",
+      "parent_desc": "Misfire Cylinder 6 Data",
+      "tid": 11,
+      "name": "MISFIRE_AVERAGE",
+      "desc": "Average misfire counts for last ten driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a70b2400000000ffffa70c2400000000ffff"
+    },
+    {
+      "format": "sae_mid",
+      "parent": "MONITOR_MISFIRE_CYLINDER_6",
+      "parent_desc": "Misfire Cylinder 6 Data",
+      "tid": 12,
+      "name": "MISFIRE_COUNT",
+      "desc": "Misfire counts for last/current driving cycles",
+      "value": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "min": {
+        "value": 0.0,
+        "unit": "count"
+      },
+      "max": {
+        "value": 65535.0,
+        "unit": "count"
+      },
+      "passed": true,
+      "raw_hex": "46a70b2400000000ffffa70c2400000000ffff"
+    }
+  ],
+  "errors": [],
+  "readiness_this_drive_cycle": {
+    "MIL": false,
+    "DTC_count": 0,
+    "ignition_type": "spark",
+    "monitors": [
+      {
+        "name": "MISFIRE_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "FUEL_SYSTEM_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "COMPONENT_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "CATALYST_MONITORING",
+        "available": true,
+        "complete": false,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "HEATED_CATALYST_MONITORING",
+        "available": false,
+        "complete": true,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "EVAPORATIVE_SYSTEM_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "SECONDARY_AIR_SYSTEM_MONITORING",
+        "available": false,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "OXYGEN_SENSOR_MONITORING",
+        "available": true,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "OXYGEN_SENSOR_HEATER_MONITORING",
+        "available": true,
+        "complete": true,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "EGR_VVT_SYSTEM_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "NMHC_CATALYST_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": true
+      },
+      {
+        "name": "NOX_SCR_AFTERTREATMENT_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "BOOST_PRESSURE_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "EXHAUST_GAS_SENSOR_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      },
+      {
+        "name": "PM_FILTER_MONITORING",
+        "available": false,
+        "complete": false,
+        "excluded_from_repair_flags": false
+      }
+    ]
+  },
+  "live_samples": 503,
+  "vin_note": "VIN removed from this anonymized copy."
+}

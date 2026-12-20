@@ -1,0 +1,191 @@
+# Offline OBD-II diagnostic logger
+
+A read-only OBD-II logger and offline report tools that diagnose a vehicle from
+**live sensor data (Mode 01)** and **on-board test results (Mode 06)**, with
+trouble codes (DTCs) kept as background. It was built for a 2004 Nissan Maxima
+with an ISO 9141-2 ECU and has also been used on a 2010 Honda Odyssey over CAN.
+Everything runs offline: logging, analysis, and reports need no internet
+connection.
+
+## Why live data and Mode 06 before codes
+
+A trouble code only says that the ECU's own monitor decided to set a code. It
+does not show what the engine is doing, and a problem can be present long
+before (or without) a code being set. This project therefore:
+
+1. logs every supported live PID continuously (RPM, coolant and intake
+   temperature, MAF airflow, fuel trims on both banks, oxygen sensors, load,
+   throttle, and so on) so trends and stuck or implausible readings are visible;
+2. records Mode 06 on-board test results, which show measured values against
+   the ECU's own limits, including tests that passed but sit close to a limit;
+3. records stored, pending and permanent codes, freeze frame, readiness and
+   identification only as context, listed last in the Markdown report.
+
+The two sample vehicles show the difference: in one December 3 Maxima session
+both banks ran at about −25% short-term fuel trim with no codes stored, and in
+the later session the codes that were present did not name the fuel-trim
+problem. See [samples/](samples/).
+
+## Read-only and offline
+
+- The logger only sends read requests. It never sends Mode 04 (clear codes)
+  or Mode 08 (bidirectional control), and a guard in `util.py` refuses those
+  commands. Tests check this guard.
+- Analysis and report tools only read files that were logged earlier.
+- No network access is needed at runtime. Dependencies are pinned in
+  `requirements.txt`.
+
+## Setup
+
+Requires Python 3.10 or newer and a USB OBD-II adapter (developed with an
+OBDLink EX; other ELM327-compatible adapters may work but are untested).
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+Serial port access on Linux: the adapter usually appears as `/dev/ttyUSB0` or
+under `/dev/serial/by-id/`. On many distributions the port belongs to a group
+such as `uucp` or `dialout`; add your user to that group and log out and back
+in. The logger does not use sudo. If the port cannot be opened it exits with a
+permission message.
+
+The adapter selects the protocol itself (ISO 9141-2, ISO 14230-4, CAN, ...).
+`expected_protocol` in a vehicle profile is only recorded for comparison.
+
+## Usage
+
+Record a session (runs until Ctrl-C):
+
+```bash
+./run.sh
+./run.sh --vehicle odyssey.yaml --port /dev/ttyUSB0 --out-dir logs
+```
+
+Each session writes three files to `logs/` (created if missing), named from
+the vehicle profile and the local timestamp:
+
+| File | Contents |
+|---|---|
+| `*_live.csv` | Every supported Mode 01 PID per sample, with header comments for the vehicle and units (temperatures in °C, speed in km/h, trims in %, MAF in g/s) |
+| `*_snapshot.json` | Stored, pending and permanent codes, freeze frame, readiness, Mode 06 results, VIN and calibration ID; written at connect, every 5 minutes, and on a clean stop |
+| `*_session.log` | Connects, reconnects and snapshot writes |
+
+If the adapter disconnects, the logger reconnects and keeps writing to the
+same session files.
+
+Build reports from a logged session, offline:
+
+```bash
+.venv/bin/python report.py samples/odyssey_2010_2026-12-08/2010_honda_odyssey_2026-12-08_145232_live.csv -o /tmp/odyssey_report.md
+.venv/bin/python analyze.py logs/<session>_live.csv
+```
+
+- `report.py` writes a Markdown report in diagnostic order: live data first,
+  then Mode 06, then codes, readiness and identification. Without `-o` it
+  writes `*_report.md` next to the CSV.
+- `analyze.py` writes a text report (`*_report.txt`) with fuel-trim averages by
+  RPM/load range, oxygen sensor behavior, Mode 06 flags, and codes as context.
+  Its repair-flag rules use the vehicle profile (see below).
+
+Both pick up the matching `*_snapshot.json` automatically.
+
+## Vehicle profiles
+
+Vehicle details live in YAML files: `vehicle.yaml` (2004 Nissan Maxima,
+the default) and `odyssey.yaml` (2010 Honda Odyssey). A profile holds year,
+make, model, color, engine, an optional filename template, the expected
+protocol, and two analysis flags:
+
+- `cats_gutted`: when true, catalyst Mode 06 tests, catalyst readiness and
+  downstream (sensor 2) oxygen sensor behavior that mirrors upstream are
+  logged but not treated as repair flags.
+- `cats_codes_disabled`: recorded in the profile; `analyze.py` also treats
+  it as gutted converters when `cats_gutted` is not set.
+
+Pass another profile with `--vehicle PATH`. The snapshot stores a copy of the
+profile used, so reports stay reproducible.
+
+## Sample data and reports
+
+`samples/` holds anonymized copies of three sessions, each with its live CSV,
+snapshot, session log and a Markdown report generated by `report.py`:
+
+- [samples/odyssey_2010_2026-12-08/](samples/odyssey_2010_2026-12-08/): a
+  healthy 2010 Honda Odyssey at parked idle ([summary](samples/odyssey_2010_2026-12-08/SUMMARY.md)).
+- [samples/maxima_2004_2026-12-03/](samples/maxima_2004_2026-12-03/): two
+  sessions from the 2004 Nissan Maxima ([case study](samples/maxima_2004_2026-12-03/CASE_STUDY.md)).
+
+`testdata/` holds a small synthetic log used by the tests.
+
+In the sample CSVs the `STATUS` and `STATUS_DRIVE_CYCLE` columns say
+"not recorded", because the original logger saved a Python object reference
+instead of the status text. The logger now writes readable status text such
+as `MIL=OFF; DTC_count=0; ignition=spark; FUEL_SYSTEM_MONITORING=complete; ...`.
+
+## Tests
+
+```bash
+.venv/bin/python -m unittest discover -s . -p "test_*.py" -v
+```
+
+The tests are offline and need no adapter or port permission. Two tests are
+skipped when no adapter is plugged in. They cover the read-only guard,
+filename templates, vehicle profiles, analysis rules, snapshot handling, the
+6-byte pre-CAN Mode 06 decoder, readable status text, and `report.py`. The
+GitHub Actions workflow in `.github/workflows/tests.yml` runs the same suite.
+
+## Limitations
+
+- **Pre-CAN Mode 06 values are raw counts.** SAE J1979 leaves the scaling and
+  the meaning of each test ID and component ID to the manufacturer, so decoded
+  results show TID, component, raw value, raw limit and pass/fail, without
+  test names or physical units.
+- **Supported-test lists.** SAE J1979 (1997) Figures 14A and 15A lay out a
+  pre-CAN support reply as `46`, TID, `$FF`, then four support bytes. The
+  decoder reads it that way: the `$FF` after the TID is a fixed marker, and
+  the four bytes after it, including the last byte, are the support bytes.
+  In Maxima session 105038 the replies to 0600, 0620 and 0640 then list
+  TIDs 01–07, 19–1C and 20; 21–24, 2D–35 and 40; and 41–48, 4C–53 and
+  57–5A. Every test that answered with data (01–07 and 19) is listed, and
+  08–0F, which returned NO DATA, are not. A few listed TIDs (1A–1C, and 20
+  on its second request) returned NO DATA, which the standard allows when a
+  supported test has no data available. The higher TIDs were not requested
+  in that session. The decoder has only been checked against these saved
+  replies.
+- **Mode 06 availability varies.** In Maxima session 104019 all 33 Mode 06
+  requests returned NO DATA, about ten minutes before session 105038, where
+  11 requests returned data.
+- The Odyssey sample was originally logged with the Maxima profile; its labels
+  were corrected in this copy, including the stored profile's expected
+  protocol and the DTC note in its snapshot.
+- Live PID names and units come from python-OBD. Some Odyssey Mode 06 CAN
+  results are labelled "Unknown" by the library.
+- Only two vehicles have been logged.
+
+## Layout
+
+```
+run.sh              start the logger
+dump.py             live logger (read-only)
+analyze.py          text report
+report.py           Markdown report, live data and Mode 06 first
+mode06_legacy.py    pre-CAN (ISO 9141-2) Mode 06 decoding, including 6-byte replies
+config.py           port, settings, profile loader, filename rules
+util.py             read-only guard, Mode 06 flag rules, status formatting
+vehicle.yaml        2004 Nissan Maxima profile (default)
+odyssey.yaml        2010 Honda Odyssey profile
+requirements.txt    pinned dependencies
+test_offline.py     offline tests
+test_portfolio.py   offline tests for the 6-byte Mode 06 decoder, status text, report.py
+.gitignore          ignored files
+samples/            anonymized sample sessions and write-ups
+testdata/           synthetic test fixture
+.github/workflows/  offline test workflow
+LICENSE             MIT
+```
+
+## License
+
+MIT. See [LICENSE](LICENSE).

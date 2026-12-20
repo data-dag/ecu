@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Session output from the logger and analyzers
+logs/
+*_report.txt
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+.DS_Store
